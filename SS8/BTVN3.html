@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN3</title>
+</head>
+<body>
+    <script>
+        const players = [
+            "Messi - Forward",
+            "Ronaldo - Forward",
+            "Neymar - Forward",
+            "De Bruyne - Midfielder",
+            "Kante - Midfielder",
+            "Van Dijik - Defender",
+            "Alisson - Goalkeeper",
+        ];
+        function filterPlayersByMidfielder(players){
+            for ( let i = 0; i < players.length;  i++){
+                let part = players[i].split("-");
+                let position = part[1].trim();
+                if(position === "Midfielder"){
+                    console.log(players[i]);
+                }
+            }
+        };
+        function filterPlayersByFormard(players){
+            for (let i =0; i < players.length; i++){
+                let part = players[i].split("-");
+                let position = part[1].trim();
+                if(position === "Forward"){
+                    console.log(players[i]);
+                }
+            }
+        }
+        filterPlayersByMidfielder(players);
+        filterPlayersByFormard(players);
+    </script>
+</body>
+</html>

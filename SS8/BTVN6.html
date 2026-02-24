@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN6</title>
+</head>
+
+<body>
+    <script>
+        const players = [
+            "Messi - Forward - 25 - 15 - 40",
+            "Ronaldo - Forward - 30 - 10 - 38",
+            "Neymar - Forward - 18 - 20 - 35",
+            "De Bruyne - Midfielder - 8 - 25 - 42",
+            "Kante - Midfielder - 2 - 5 - 30",
+            "Van Dijik - Defender - 5 - 3 - 33",
+            "Alisson - Goalkeeper - 0 - 1 - 34",
+        ];
+
+        function reportByPosition(players, minGoals) {
+
+            let playerObjects = players.map(player => {
+                let parts = player.split(" - ");
+
+                return {
+                    name: parts[0],
+                    position: parts[1],
+                    goals: Number(parts[2]),
+                    assists: Number(parts[3]),
+                    matches: Number(parts[4])
+                };
+            });
+
+            let filteredPlayers = playerObjects.filter(player => {
+                return player.goals >= minGoals;
+            });
+
+            let grouped = {};
+
+            filteredPlayers.forEach(player => {
+
+                if (!grouped[player.position]) {
+                    grouped[player.position] = {
+                        count: 0,
+                        totalGoals: 0,
+                        totalAssists: 0,
+                        totalMatches: 0
+                    };
+                }
+
+                grouped[player.position].count++;
+                grouped[player.position].totalGoals += player.goals;
+                grouped[player.position].totalAssists += player.assists;
+                grouped[player.position].totalMatches += player.matches;
+            });
+
+            Object.keys(grouped).forEach(position => {
+
+                let data = grouped[position];
+
+                let totalPerformance = data.totalGoals + data.totalAssists;
+
+                let average =
+                    (totalPerformance / data.totalMatches).toFixed(2);
+
+                console.log("=========");
+                console.log("Vị trí:", position);
+                console.log("Số lượng:", data.count);
+                console.log("Tổng bàn thắng:", data.totalGoals);
+                console.log("Tổng kiến tạo:", data.totalAssists);
+                console.log("Tổng số trận:", data.totalMatches);
+                console.log("Hiệu suất trung bình/trận:", average);
+            });
+        }
+        reportByPosition(players, 5);
+    </script>
+</body>
+
+</html>
